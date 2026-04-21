@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>若依幼儿园管理系统 - 演示中心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #52c41a;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 32px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #1890ff;
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .demo-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #1890ff;
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+            border-color: #1890ff;
+        }
+
+        .demo-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 6px 14px;
+            background: #e6f7ff;
+            color: #1890ff;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+            color: white;
+            padding: 14px 36px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(24,144,255,0.3);
+            margin-top: 12px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(24,144,255,0.4);
+        }
+
+        .api-section {
+            background: #f0f2f5;
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 40px;
+        }
+
+        .api-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .api-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .api-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #52c41a;
+            transition: all 0.3s;
+        }
+
+        .api-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transform: translateX(5px);
+        }
+
+        .api-method {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .method-get { background: #e6f7ff; color: #1890ff; }
+        .method-post { background: #f6ffed; color: #52c41a; }
+        .method-put { background: #fffbe6; color: #faad14; }
+        .method-delete { background: #fff1f0; color: #ff4d4f; }
+
+        .api-path {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 32px;
+            background: #fafafa;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .login-info {
+            background: linear-gradient(135deg, #fff7e6 0%, #fff1b8 100%);
+            border: 2px solid #ffd591;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 32px;
+        }
+
+        .login-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d46b08;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .account-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .account-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #ffd591;
+        }
+
+        .account-role {
+            font-weight: bold;
+            color: #d46b08;
+            margin-bottom: 8px;
+        }
+
+        .account-detail {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="logo">🏫</div>
+            <h1 class="title">若依幼儿园管理系统</h1>
+            <p class="subtitle">Kindergarten Management System - 全栈演示</p>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                后端服务运行中 · 端口 8080
+            </div>
+        </div>
+
+        <!-- 内容区 -->
+        <div class="content">
+            <h2 class="section-title">功能模块展示</h2>
+
+            <div class="demo-grid">
+                <!-- 首页仪表盘 -->
+                <div class="demo-card" onclick="showDemo('dashboard')">
+                    <div class="card-icon">📊</div>
+                    <h3 class="card-title">首页仪表盘</h3>
+                    <p class="card-desc">园所概况统计、常用功能入口、今日待办事项、最新通知公告一站式展示</p>
+                    <div class="card-tags">
+                        <span class="tag">数据统计</span>
+                        <span class="tag">快捷入口</span>
+                        <span class="tag">待办提醒</span>
+                    </div>
+                    <a href="#" class="btn-primary" onclick="event.stopPropagation(); openPage('dashboard')">查看详情 →</a>
+                </div>
+
+                <!-- 学生管理 -->
+                <div class="demo-card" onclick="showDemo('students')">
+                    <div class="card-icon">👨‍🎓</div>
+                    <h3 class="card-title">学生管理</h3>
+                    <p class="card-desc">学生档案CRUD、智能搜索筛选、班级分组管理、状态实时跟踪</p>
+                    <div class="card-tags">
+                        <span class="tag">增删改查</span>
+                        <span class="tag">搜索筛选</span>
+                        <span class="tag">状态管理</span>
+                    </div>
+                    <a href="#" class="btn-primary" onclick="event.stopPropagation(); openPage('students')">查看详情 →</a>
+                </div>
+
+                <!-- 消息中心 -->
+                <div class="demo-card" onclick="showDemo('messages')">
+                    <div class="card-icon">💬</div>
+                    <h3 class="card-title">消息中心</h3>
+                    <p class="card-desc">分类消息聚合、未读标记提醒、一键已读操作、实时通知推送</p>
+                    <div class="card-tags">
+                        <span class="tag">分类标签</span>
+                        <span class="tag">未读统计</span>
+                        <span class="tag">批量操作</span>
+                    </div>
+                    <a href="#" class="btn-primary" onclick="event.stopPropagation(); openPage('messages')">查看详情 →</a>
+                </div>
+
+                <!-- 班级圈 -->
+                <div class="demo-card" onclick="showDemo('moments')">
+                    <div class="card-icon">✨</div>
+                    <h3 class="card-title">精彩瞬间/班级圈</h3>
+                    <p class="card-desc">社交媒体风格动态流、图文混排展示、点赞评论互动、分享传播</p>
+                    <div class="card-tags">
+                        <span class="tag">动态发布</span>
+                        <span class="tag">图片展示</span>
+                        <span class="tag">互动社交</span>
+                    </div>
+                    <a href="#" class="btn-primary" onclick="event.stopPropagation(); openPage('moments')">查看详情 →</a>
+                </div>
+
+                <!-- 登录系统 -->
+                <div class="demo-card" onclick="showDemo('login')">
+                    <div class="card-icon">🔐</div>
+                    <h3 class="card-title">登录认证系统</h3>
+                    <p class="card-desc">多方式登录（账号/微信/短信）、JWT Token认证、权限角色管理</p>
+                    <div class="card-tags">
+                        <span class="tag">多方式登录</span>
+                        <span class="token">JWT认证</span>
+                        <span class="tag">RBAC权限</span>
+                    </div>
+                    <a href="#" class="btn-primary" onclick="event.stopPropagation(); openPage('login')">查看详情 →</a>
+                </div>
+
+                <!-- PC后台 -->
+                <div class="demo-card" onclick="showDemo('pc-admin')">
+                    <div class="card-icon">💻</div>
+                    <h3 class="card-title">PC管理后台</h3>
+                    <p class="card-desc">专业级后台管理界面、Element Plus组件、左右分栏布局、响应式设计</p>
+                    <div class="card-tags">
+                        <span class="tag">Vue3</span>
+                        <span class="tag">Element Plus</span>
+                        <span class="tag">响应式</span>
+                    </div>
+                    <a href="#" class="btn-primary" onclick="event.stopPropagation(); openPage('pc-admin')">查看详情 →</a>
+                </div>
+            </div>
+
+            <!-- 登录信息 -->
+            <div class="login-info">
+                <div class="login-title">🔑 测试账号信息</div>
+                <div class="account-cards">
+                    <div class="account-card">
+                        <div class="account-role">🔑 管理员账号</div>
+                        <div class="account-detail">
+                            用户名: <strong>admin</strong><br>
+                            密码: <strong>admin123</strong><br>
+                            权限: 全部功能
+                        </div>
+                    </div>
+                    <div class="account-card">
+                        <div class="account-role">👨‍🏫 教师账号</div>
+                        <div class="account-detail">
+                            用户名: <strong>teacher</strong><br>
+                            密码: <strong>123456</strong><br>
+                            权限: 学生、考勤
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API接口列表 -->
+            <div class="api-section">
+                <h3 class="api-title">🔌 RESTful API 接口列表</h3>
+                <div class="api-list">
+                    <div class="api-item">
+                        <span class="api-method method-get">GET</span>
+                        <span class="api-path">/api/dashboard/stats</span>
+                    </div>
+                    <div class="api-item">
+                        <span class="api-method method-post">POST</span>
+                        <span class="api-path">/api/auth/login</span>
+                    </div>
+                    <div class="api-item">
+                        <span class="api-method method-get">GET</span>
+                        <span class="api-path">/api/students/list</span>
+                    </div>
+                    <div class="api-item">
+                        <span class="api-method method-get">GET</span>
+                        <span class="api-path">/api/students/{id}</span>
+                    </div>
+                    <div class="api-item">
+                        <span class="api-method method-post">POST</span>
+                        <span class="api-path">/api/students</span>
+                    </div>
+                    <div class="api-item">
+                        <span class="api-method method-put">PUT</span>
+                        <span class="api-path">/api/students</span>
+                    </div>
+                    <div class="api-item">
+                        <span class="api-method method-delete">DELETE</span>
+                        <span class="api-path">/api/students/{id}</span>
+                    </div>
+                    <div class="api-item">
+                        <span class="api-method method-get">GET</span>
+                        <span class="api-path">/api/messages/list</span>
+                    </div>
+                    <div class="api-item">
+                        <span class="api-method method-post">POST</span>
+                        <span class="api-path">/api/messages/read-all</span>
+                    </div>
+                    <div class="api-item">
+                        <span class="api-method method-get">GET</span>
+                        <span class="api-path">/api/moments/list</span>
+                    </div>
+                    <div class="api-item">
+                        <span class="api-method method-post">POST</span>
+                        <span class="api-path">/api/moments/{id}/like</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>© 2024 若依幼儿园管理系统 · 前后端分离架构 · Spring Boot + Vue3 + Uni-app</p>
+            <p style="margin-top: 8px;">技术栈: SpringBoot 2.7 | MyBatis Plus | ElementPlus | uView UI</p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+
+        function showDemo(type) {
+            console.log('展示模块:', type);
+        }
+
+        function openPage(type) {
+            switch(type) {
+                case 'dashboard':
+                    window.open(`${API_BASE}/dashboard/stats`, '_blank');
+                    break;
+                case 'students':
+                    window.open(`${API_BASE}/students/list?page=1&pageSize=10`, '_blank');
+                    break;
+                case 'messages':
+                    window.open(`${API_BASE}/messages/list?page=1&pageSize=20`, '_blank');
+                    break;
+                case 'moments':
+                    window.open(`${API_BASE}/moments/list?page=1&pageSize=10`, '_blank');
+                    break;
+                case 'login':
+                    alert('登录接口:\n\nPOST http://localhost:8080/api/auth/login\n\nBody:\n{\n  "username": "admin",\n  "password": "admin123"\n}');
+                    break;
+                case 'pc-admin':
+                    alert('PC管理后台登录页位于:\nsrc/views/login/index.vue\n\n需要使用 Vue CLI 或 Vite 启动前端项目');
+                    break;
+            }
+        }
+
+        // 自动检测后端状态
+        fetch(`${API_BASE}/dashboard/stats`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.code === 200) {
+                    console.log('✅ 后端服务连接成功！');
+                }
+            })
+            .catch(err => {
+                console.error('❌ 后端服务连接失败:', err);
+            });
+    </script>
+</body>
+</html>
